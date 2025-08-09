@@ -73,3 +73,16 @@ export function updateQuantity(productId, newQuantity) {
 
   savedToLocalstorage();
 }
+
+export function updateDeliverOption(deliveryOptionId, productId){
+  let matchingItem
+   cart.forEach((cartItem)=>{
+    if(productId === cartItem.productId){
+      matchingItem = cartItem;
+    }
+   })
+   
+   matchingItem.deliveryOptionsId = deliveryOptionId;
+
+   savedToLocalstorage();
+}

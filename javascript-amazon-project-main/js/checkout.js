@@ -2,7 +2,8 @@ import {
   cart,
   removeFromCart,
   calculateCartQuantity,
-  updateQuantity
+  updateQuantity,
+  updateDeliverOption
 } from '../data/cart.js'
 import { products } from '../data/products.js'
 import { formatCurrency } from './utility/money.js'
@@ -15,19 +16,19 @@ cart.forEach(cartItem => {
   const productId = cartItem.productId
 
   let matchingProduct
+
   products.forEach(product => {
     if (product.id === productId) {
       matchingProduct = product
     }
   })
- const deliveryOptionId = cartItem.deliveryOptionsId;
+  const deliveryOptionId = cartItem.deliveryOptionsId
 
   let deliveryOption
 
-deliveryOptions.forEach((option)=>{
-  if(option.id === deliveryOptionId)
-    deliveryOption = option
-})
+  deliveryOptions.forEach(option => {
+    if (option.id === deliveryOptionId) deliveryOption = option
+  })
   const today = dayjs()
   const deliveryDate = today.add(deliveryOption.deliveryDate, 'days')
   const dateString = deliveryDate.format('dddd, MMMM D')
@@ -96,7 +97,9 @@ function deliveryOptionsHTML (matchingProduct, cartItem) {
         : `$ ${formatCurrency(deliveryOption.deliveryPrice)}-`
     const isChecked = deliveryOption.id === cartItem.deliveryOptionsId
 
-    html += `<div class="delivery-option">
+    html += `<div class="delivery-option js-delivery-option"
+                    data-product-id="${matchingProduct.id}"
+                    data-delivery-option-id = "${deliveryOption.id}">
                   <input type="radio" 
                     ${isChecked ? 'checked' : ''}
                     class="delivery-option-input"
@@ -171,3 +174,11 @@ function updateCartQuantity () {
   document.querySelector('.js-cart-link').innerHTML = `${cartQuantity} items`
 }
 updateCartQuantity()
+
+document.querySelectorAll('.js-delivery-option').forEach(element => {
+  element.addEventListener('click',()=>{
+
+  const {productId,deliveryOptionId} = element.dataset
+  updateDeliverOption(deliveryOptionId,productId)
+  });
+});
