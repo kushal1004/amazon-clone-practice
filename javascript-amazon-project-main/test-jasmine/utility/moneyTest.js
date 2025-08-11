@@ -1,4 +1,4 @@
-import { formatCurrency } from "../js/utility/money.js";
+import { formatCurrency } from "../../js/utility/money.js";
 
 describe('test Suite: formatCurrency', ()=>{
     it('converts cents into dollars',()=>{
@@ -9,5 +9,5 @@ describe('test Suite: formatCurrency', ()=>{
     });
     it('copnverts for edge cases',()=>{
         expect(formatCurrency(4000.5)).toEqual('40.01')
-    })
+    });
 });
