@@ -11,3 +11,4 @@ describe('test Suite: formatCurrency', ()=>{
         expect(formatCurrency(4000.5)).toEqual('40.01')
     });
 });
+
