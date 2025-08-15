@@ -656,5 +656,18 @@
       "apparel",
       "mens"
     ]
+  },
+  {
+    "id": "id3-kushal-2004",
+    "image": "images/products/russian-girl-5ft-5inch.jpg",
+    "name": "russian-girl-5ft-5inch",
+    "rating": {
+      "stars": 5,
+      "count": 35700
+    },
+   "priceCents": 6000,
+   "keywords": ["girls", "girlfriend", "russian"],
+    "type": "girlfriend",
+    "sizeChartLink": "images/clothing-size-chart.png"
   }
 ]

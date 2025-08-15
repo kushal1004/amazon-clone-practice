@@ -30,7 +30,7 @@ class product {
   getPrice () {
     return `$${formatCurrency(this.priceCents)}`
   }
-  extraInfoHTML(){
+  extraInfoHTML () {
     return ''
   }
 }
@@ -39,19 +39,65 @@ class Clothing extends product {
   sizeChartLink
   constructor (productDetails) {
     super(productDetails)
-    this.sizeChartLink = productDetails.sizeChartLink ;
+    this.sizeChartLink = productDetails.sizeChartLink
   }
 
-  extraInfoHTML(){
+  extraInfoHTML () {
     return `
     <a href="${this.sizeChartLink}" target="_blank"> 
     Size Chart
     </a>
-    ` ;
+    `
   }
 }
 
+export let products = []
 
+export function loadProductsFetch () {
+  const promise = fetch('https://supersimplebackend.dev/products').then(response => {
+      return response.json()
+    }).then((productsData) => {
+      products = productsData.map((productDetails) => {
+        if (
+          productDetails.type === 'clothing' ||
+          productDetails.type === 'girlfriend'
+        ) {
+          return new Clothing(productDetails)
+        }
+        return new product(productDetails)
+      })
+    })
+
+    return promise;
+}
+
+
+loadProductsFetch()
+
+export function loadProducts (fun) {
+  
+  const xhr = new XMLHttpRequest()
+
+  xhr.addEventListener('load', () => {
+    products = JSON.parse(xhr.response).map(productDetails => {
+      if (
+        productDetails.type === 'clothing' ||
+        productDetails.type === 'girlfriend'
+      ) {
+        return new Clothing(productDetails)
+      }
+      return new product(productDetails)
+    })
+    fun()
+  })
+
+  xhr.open('GET', 'https://supersimplebackend.dev/products')
+  xhr.send()
+  
+}
+
+//loadProducts();
+/*
 export const products = [
   {
     id: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
@@ -565,4 +611,5 @@ export const products = [
    return new product(productDetails);
  });
 
- console.log(products)
+ 
+*/
